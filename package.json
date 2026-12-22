@@ -1,0 +1,75 @@
+{
+  "name": "NeonTilt",
+  "author": "mrtruebeliever",
+  "version": "1.1.0",
+  "license": "MIT",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Neon Tilt",
+    "uuid": "5a254c4a-ba89-4a26-baee-159046eb3606",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "manifestVersion": 2,
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "T0_TOP",
+          "file": "images/t0_top.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T0_BOTTOM",
+          "file": "images/t0_bottom.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T1_TOP",
+          "file": "images/t1_top.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T1_BOTTOM",
+          "file": "images/t1_bottom.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T2_TOP",
+          "file": "images/t2_top.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T2_BOTTOM",
+          "file": "images/t2_bottom.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T3_TOP",
+          "file": "images/t3_top.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "T3_BOTTOM",
+          "file": "images/t3_bottom.png"
+        }
+      ]
+    }
+  }
+}
