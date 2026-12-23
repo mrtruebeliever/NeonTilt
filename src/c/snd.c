@@ -1,4 +1,5 @@
 #include "snd.h"
+#include "player.h"
 
 // Pitches stay at A4 (69) and up: a watch speaker barely moves air below
 // about 400 Hz. NEON_MUTE=1 pebble build never touches the speaker, for the
@@ -82,14 +83,12 @@ void sfx(Sfx s) {
   for (int i = 0; i < d->count; i++) len += d->n[i].duration_ms;
   s_until = now + len;
   s_level = d->level;
-  speaker_play_notes(d->n, d->count, V[g_volume & 3]);
+  player_notes(d->n, d->count, V[g_volume & 3], V[g_volume & 3], 1);
 }
 
 void snd_stop(void) {
   s_until = now_ms();
-#ifndef NEON_MUTE
-  speaker_stop();
-#endif
+  player_stop();
 }
 
 void buzz(int ms) {
