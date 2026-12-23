@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Your best table and its score is shown under the name in the app menu.
+
 ## 1.1.0
 
 - Four tables, each with its own picture, layout and high score: Neon City, Deep Sea,

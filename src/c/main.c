@@ -1,4 +1,5 @@
 #include "game.h"
+#include "glance.h"
 
 // ---------------------------------------------------------------------------
 // Neon Tilt - pinball for the Pebble Time 2 (emery) and Pebble Round 2
@@ -305,6 +306,18 @@ static void init(void) {
   s_timer = app_timer_register(TICK_MS, tick, NULL);
 }
 
+// The line under the name in the app menu.
+static void glance_update(void) {
+  char b[40] = "";
+  static const char *const NAME[N_TABLES] = {"Neon City", "Deep Sea", "Volcano", "Candy Land"};
+  int32_t best = 0;                              // the best table, of the mode you play
+  for (int k = 0; k < 2 && !best; k++) for (int i = 0; i < N_TABLES; i++) {
+    int32_t h = g_save.high[i][k ? !g_save.kids : !!g_save.kids];
+    if (h > best) { best = h; snprintf(b, sizeof(b), "%s: %ld", NAME[i], (long)h); }
+  }
+  glance_set(b);
+}
+
 static void deinit(void) {
   if (s_timer) app_timer_cancel(s_timer);
   snd_stop();
@@ -312,6 +325,7 @@ static void deinit(void) {
   app_focus_service_unsubscribe();
   accel_data_service_unsubscribe();
   save_store();
+  glance_update();
   view_deinit();
   layer_destroy(s_layer);
   window_destroy(s_window);
