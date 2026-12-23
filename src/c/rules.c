@@ -92,7 +92,7 @@ static void launch(Ball *b, int power) {  // power 0..100; from 30 on it reaches
 
 void rules_plunge(void) {
   Ball *b = lane_ball();
-  if (b && G.mode != MO_TITLE) launch(b, G.charge);
+  if (b && G.mode != MO_TITLE) launch(b, G.charge < 20 ? 20 : G.charge);   // less does not reach the table
   G.charge = 0;
 }
 

@@ -118,7 +118,7 @@ static void sensors(Ball *b, int32_t oy) {
   }
   if (passes(oy, b->y, 140) && px < 26) phys_event(EV_SPIN, b->vy < 0, b, abs(b->vy));
   if (passes(oy, b->y, 140) && px > 159 && px < 181) phys_event(EV_ORBIT, b->vy < 0, b, abs(b->vy));
-  if (P.hole_open && !P.zero_g) {
+  if (P.hole_open && !P.hole_shut && !P.zero_g) {
     int32_t dx = T->hole[0] - px, dy = T->hole[1] - py, d2 = dx * dx + dy * dy;
     if (d2 < 40 * 40) {  // it pulls
       b->vx += dx * 60;

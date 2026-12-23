@@ -58,6 +58,7 @@ typedef struct {
   int32_t gx, gy;           // pull per substep, Q16
   bool zero_g;              // no drain, soft walls
   bool hole_open;
+  bool hole_shut;           // open, but it does not pull: multiball
   uint8_t stars;            // one bit per star still to collect
 } Phys;
 

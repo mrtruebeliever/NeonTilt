@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+- Your record now counts when you stop half-way.
+- The black hole no longer holds the balls during multiball.
+- A very short pull still brings the ball onto the table.
+
 ## 1.2.1
 
 - The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.

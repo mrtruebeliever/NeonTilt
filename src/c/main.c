@@ -132,6 +132,7 @@ static void tick(void *ctx) {
     test_robot();
     if (G.mode != MO_OVER) s_idle = 0;
 #endif
+    P.hole_shut = G.multi;
     if (s_charging) G.charge = clamp(G.charge + 4, 0, 100);
     static int rest;
     int speed = g_save.kids && G.mode != MO_TITLE ? SUBSTEPS_PER_S * 3 / 4 : SUBSTEPS_PER_S;
@@ -245,11 +246,16 @@ static void raw_up(ClickRecognizerRef r, void *ctx) {
   else flipper((b == BUTTON_ID_DOWN) != g_save.swap, false);
 }
 
+static void keep_high(void) {                     // a record counts, also for who stops half-way
+  int32_t *h = &g_save.high[g_save.table][g_save.kids];
+  if (G.mode >= MO_READY && G.mode <= MO_LOST && G.score > *h) *h = G.score;
+}
+
 static void back_click(ClickRecognizerRef r, void *ctx) {
   s_idle = 0;
   if (G.mode == MO_TITLE) window_stack_pop(true);
   else if (G.mode == MO_OPTIONS) { G.mode = MO_TITLE; sfx(S_MENU); }
-  else if (G.paused || G.mode == MO_OVER) { save_store(); rules_title(); }
+  else if (G.paused || G.mode == MO_OVER) { keep_high(); save_store(); rules_title(); }
   else G.paused = true;
 }
 
@@ -332,6 +338,7 @@ static void deinit(void) {
   touch_service_unsubscribe();
   app_focus_service_unsubscribe();
   accel_data_service_unsubscribe();
+  keep_high();
   save_store();
   glance_update();
   view_deinit();
