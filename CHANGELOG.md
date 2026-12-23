@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3
+
+- A new icon in the app menu that also looks right in the Dark Mode of the watch.
+
 ## 1.2.2
 
 - Your record now counts when you stop half-way.
